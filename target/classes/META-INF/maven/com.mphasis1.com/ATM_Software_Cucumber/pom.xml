@@ -1,0 +1,100 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.mphasis1.com</groupId>
+  <artifactId>ATM_Software_Cucumber</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  
+  <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+ 
+        <selenium.version>4.41.0</selenium.version>
+        <cucumber.version>7.34.2</cucumber.version>
+        <testng.version>7.11.0</testng.version>
+ 
+        <!-- Default tag expression if no profile is selected -->
+        <cucumber.filter.tags>not @ignore</cucumber.filter.tags>
+    </properties>
+ 
+    <dependencies>
+        <!-- Selenium WebDriver -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+        </dependency>
+ 
+        <!-- Cucumber Java -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+ 
+        <!-- Cucumber TestNG integration -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+ 
+        <!-- TestNG -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+ 
+    <build>
+        <plugins>
+            <!-- Pass cucumber.filter.tags to Cucumber through Maven Surefire -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+ 
+    <!-- Maven profiles for tag filtering -->
+    <profiles>
+        <profile>
+            <id>smoke</id>
+            <properties>
+                <cucumber.filter.tags>@smoke and not @ignore</cucumber.filter.tags>
+            </properties>
+        </profile>
+ 
+        <profile>
+            <id>regression</id>
+            <properties>
+                <cucumber.filter.tags>@regression and not @ignore</cucumber.filter.tags>
+            </properties>
+        </profile>
+ 
+        <profile>
+            <id>dev</id>
+            <properties>
+                <cucumber.filter.tags>@dev and not @ignore</cucumber.filter.tags>
+            </properties>
+        </profile>
+ 
+        <profile>
+            <id>qa</id>
+            <properties>
+                <cucumber.filter.tags>@qa and not @ignore</cucumber.filter.tags>
+            </properties>
+        </profile>
+    </profiles>
+  
+</project>
+ 
